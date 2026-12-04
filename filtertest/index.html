@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>TotSD M0 · Filterkalibrierung (Sitzung 1)</title>
+<style>
+  :root { --bg:#121110; --panel:#1c1a18; --line:#2e2a26; --text:#e9e4dc; --muted:#a59d92; --accent:#e0a050; --accent2:#7fb2ff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+  h1 { font-size:15px; margin:0 8px 0 0; font-weight:650; letter-spacing:.01em; }
+  .grp { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .grp > span.l { color:var(--muted); font-size:12px; margin-right:2px; }
+  button { background:#26231f; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 10px; font:inherit; font-size:13px; cursor:pointer; }
+  button:hover { border-color:#4a443d; }
+  button.on { background:var(--accent); color:#1a1208; border-color:var(--accent); font-weight:600; }
+  input[type=range] { width:150px; accent-color:var(--accent); }
+  .val { font-variant-numeric:tabular-nums; min-width:9.5em; color:var(--muted); font-size:12px; }
+  main { padding:12px 0 24px; }
+  main .info { padding:0 14px; }
+  body.nobar header { display:none; }
+  body.nobar main { padding-top:0; }
+  #stage { margin:0 auto; }
+  main { text-align:center; } .info { text-align:left; margin-left:auto; margin-right:auto; }
+  #stage { position:relative; display:inline-block; line-height:0; background:#000; }
+  #cv, #ref { image-rendering:pixelated; display:block; }
+  #ref { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; display:none; image-rendering:auto; }
+  #stage.showref #ref { display:block; }
+  #badge { position:absolute; left:8px; top:8px; line-height:1.3; background:rgba(0,0,0,.62); color:#fff; padding:6px 8px; border-radius:5px; font:12px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre; pointer-events:none; text-align:left; }
+  #badge.hide { display:none; }
+  .info { margin-top:12px; max-width:980px; color:var(--muted); font-size:13px; }
+  .info b { color:var(--text); font-weight:600; }
+  .info kbd { background:#26231f; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; font:12px ui-monospace,monospace; color:var(--text); }
+  table { border-collapse:collapse; margin:8px 0; font-size:13px; }
+  td, th { border:1px solid var(--line); padding:4px 8px; text-align:left; }
+  th { color:var(--text); font-weight:600; background:#1a1816; }
+  .err { color:#ff8a7a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TotSD M0 · Filterkalibrierung</h1>
+  <div class="grp" id="stufen"><span class="l">Stufe</span></div>
+  <div class="grp"><span class="l">Fein</span><input id="fein" type="range" min="0" max="0.45" step="0.01"><span class="val" id="sv"></span></div>
+  <div class="grp" id="skal"><span class="l">Faktor</span></div>
+  <div class="grp"><button id="bref" title="Taste R">Referenzbild R1</button><button id="bwalk" title="Leertaste">Gehende Figur</button><button id="bhud" title="Taste F3">Overlay</button></div>
+</header>
+<main>
+  <div id="stage"><canvas id="cv"></canvas><img id="ref" alt="Referenzbild R1" crossorigin="anonymous" src="assets/referenzbild.jpg"><div id="badge"></div></div>
+  <div class="info" id="info">
+    <p><b>Zweck:</b> Kalibrierung der Ausgabefilter-Stärke nach M0-Testplan TP-01a und Abschnitt 3a. Szene ist die freigegebene Stilprobe v0.2 (nativ 640 × 360), dazu eine gehende Spielfigur aus Asset-Set v0.1, um den Filter auch in Bewegung zu sehen. Wähle die Stufe, die dem Referenzbild R1 (Merkmal M6: weich, leicht geglättet, ohne harte Treppenkanten) am nächsten kommt, ohne dass das Bild verschwimmt.</p>
+    <p><b>Bedienung:</b> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Stufen · <kbd>0</kbd> oder <kbd>F4</kbd> Filter aus/ein · <kbd>←</kbd> <kbd>→</kbd> fein ±0,01 · <kbd>R</kbd> Referenzbild über die Szene blenden · <kbd>Leertaste</kbd> Figur anhalten · <kbd>F3</kbd> Overlay · <kbd>H</kbd> Bedienleiste aus/ein (damit bei FHD im Vollbild ×3 und bei WQHD ×4 ganz sichtbar sind). Bitte im Vollbild (<kbd>F11</kbd>) und mit Browser-Zoom 100 % prüfen. Auf G1 (WQHD) sollte „Auto“ Faktor ×4 ergeben, auf FHD-Geräten ×3.</p>
+    <table>
+      <tr><th>Stufe</th><th>σ nativ</th><th>σ bei ×3 (FHD)</th><th>σ bei ×4 (WQHD)</th><th>Anmerkung</th></tr>
+      <tr><td>1 Sehr schwach</td><td>0,10</td><td>0,30 px</td><td>0,40 px</td><td>kaum sichtbar, Kanten fast hart</td></tr>
+      <tr><td>2 Schwach</td><td>0,18</td><td>0,54 px</td><td>0,72 px</td><td>Startwert nach deiner Vorgabe</td></tr>
+      <tr><td>3 Mittel</td><td>0,30</td><td>0,90 px</td><td>1,20 px</td><td>entspricht dem Platzhalter der Musterszene (zu weich)</td></tr>
+    </table>
+    <p>Testmaterial für M0, keine Festlegung der Bildsprache (T19). Festgeschrieben am 4. Dezember 2026: Stufe 2 „Schwach“ (σ 0,18 nativ) gilt für alle Läufe (Testplan v1.1, TP-01a).</p>
+  </div>
+</main>
+<script type="module">
+import { AusgabeFilter, FILTER_STUFEN } from './ausgabefilter.js';
+const BUILD = 'm0-s1-filtertest-20261203-01';
+const NW = 640, NH = 360;
+const $ = id => document.getElementById(id);
+const cv = $('cv'), stage = $('stage'), badge = $('badge');
+let filter;
+try { filter = new AusgabeFilter(cv, NW, NH); }
+catch (e) { $('info').insertAdjacentHTML('afterbegin', `<p class="err">Fehler: ${e.message}</p>`); throw e; }
+const gl = filter.gl, dbg = gl.getExtension('WEBGL_debug_renderer_info');
+const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+
+// Zustand
+const st = { sigma: FILTER_STUFEN.schwach.sigma, lastOn: FILTER_STUFEN.schwach.sigma, skal: 'auto', walk: true, hud: true };
+const stufenKeys = ['sehr_schwach', 'schwach', 'mittel'];
+
+// Bedienelemente
+const sg = $('stufen');
+const mkBtn = (txt, fn, parent, key) => { const b = document.createElement('button'); b.textContent = txt; b.onclick = fn; if (key) b.dataset.k = key; parent.appendChild(b); return b; };
+mkBtn('Aus', () => setSigma(0), sg, 'aus');
+stufenKeys.forEach((k, i) => mkBtn(`${i + 1} ${FILTER_STUFEN[k].name.replace(' (Startwert)', '').replace(' (Platzhalter Musterszene)', '')}`, () => setSigma(FILTER_STUFEN[k].sigma), sg, k));
+const sk = $('skal');
+[['auto', 'Auto'], ['3', '×3 FHD'], ['4', '×4 WQHD']].forEach(([k, t]) => mkBtn(t, () => { st.skal = k; layout(); }, sk, k));
+$('fein').oninput = e => setSigma(parseFloat(e.target.value));
+$('bref').onclick = () => toggleRef(); $('bwalk').onclick = () => { st.walk = !st.walk; ui(); }; $('bhud').onclick = () => { st.hud = !st.hud; ui(); };
+
+function setSigma(s) { st.sigma = Math.round(Math.max(0, Math.min(0.45, s)) * 100) / 100; if (st.sigma > 0) st.lastOn = st.sigma; filter.setSigmaNativ(st.sigma); ui(); }
+function toggleRef() { stage.classList.toggle('showref'); ui(); }
+function ui() {
+  $('fein').value = st.sigma;
+  $('sv').textContent = `σ nativ ${st.sigma.toFixed(2).replace('.', ',')} · ×${filter.k}: ${(st.sigma * filter.k).toFixed(2).replace('.', ',')} px`;
+  for (const b of sg.querySelectorAll('button')) b.classList.toggle('on', Math.abs((FILTER_STUFEN[b.dataset.k]?.sigma ?? -1) - st.sigma) < 1e-6);
+  for (const b of sk.querySelectorAll('button')) b.classList.toggle('on', b.dataset.k === st.skal);
+  $('bref').classList.toggle('on', stage.classList.contains('showref'));
+  $('bwalk').classList.toggle('on', st.walk); $('bhud').classList.toggle('on', st.hud);
+  badge.classList.toggle('hide', !st.hud);
+}
+function autoK() {
+  const dpr = window.devicePixelRatio || 1;
+  const aw = document.documentElement.clientWidth * dpr, ah = window.innerHeight * dpr;
+  return Math.max(1, Math.min(Math.floor(aw / NW), Math.floor(ah / NH)));
+}
+function layout() {
+  const dpr = window.devicePixelRatio || 1;
+  const k = st.skal === 'auto' ? autoK() : parseInt(st.skal, 10);
+  filter.setScale(k);
+  cv.style.width = (NW * k / dpr) + 'px'; cv.style.height = (NH * k / dpr) + 'px';
+  ui();
+}
+window.addEventListener('resize', layout);
+
+// Tastatur (F3/F4 abfangen, damit der Browser keine Suche öffnet; Anforderung C-02)
+window.addEventListener('keydown', e => {
+  const k = e.key;
+  if (['F3', 'F4', ' ', 'ArrowLeft', 'ArrowRight'].includes(k)) e.preventDefault();
+  if (k === '1' || k === '2' || k === '3') setSigma(FILTER_STUFEN[stufenKeys[+k - 1]].sigma);
+  else if (k === '0') setSigma(0);
+  else if (k === 'F4') setSigma(st.sigma > 0 ? 0 : st.lastOn);
+  else if (k === 'ArrowLeft') setSigma(st.sigma - 0.01);
+  else if (k === 'ArrowRight') setSigma(st.sigma + 0.01);
+  else if (k === 'r' || k === 'R') toggleRef();
+  else if (k === ' ') { st.walk = !st.walk; ui(); }
+  else if (k === 'F3') { st.hud = !st.hud; ui(); }
+  else if (k === 'h' || k === 'H') { document.body.classList.toggle('nobar'); }
+});
+
+// Bilder laden
+const load = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => rej(new Error('Ladefehler ' + src)); i.src = src; });
+const [bg, se, nw] = await Promise.all([load('assets/szene.png'), load('assets/gehen_SE_8x.png'), load('assets/gehen_NW_8x.png')]);
+// Figur an die Lichtstimmung A der Stilprobe angleichen (warme Tönung wie compose2.py, nur Näherung)
+function toene(img) { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d');
+  x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+  for (let i = 0; i < a.length; i += 4) { a[i] = Math.min(255, a[i] * 1.02); a[i + 1] = a[i + 1] * 0.90; a[i + 2] = a[i + 2] * 0.72; }
+  x.putImageData(d, 0, 0); return c; }
+const seT = toene(se), nwT = toene(nw);
+const off = document.createElement('canvas'); off.width = NW; off.height = NH;
+const cx = off.getContext('2d'); cx.imageSmoothingEnabled = false;
+
+// Gehweg der Figur auf dem Boden (2:1-Dimetrie: 2 px x je 1 px y), Fußpunkt (56, 108) der 112er-Zelle
+const P0 = { x: 196, y: 248 }, P1 = { x: 340, y: 320 }, LEN = Math.hypot(P1.x - P0.x, P1.y - P0.y);
+const SPEED = 38; // native px pro Sekunde
+let t = 0, last = performance.now(), fps = 0, acc = 0, n = 0, frameMs = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  acc += dt; n++; if (acc >= 0.5) { fps = n / acc; frameMs = 1000 * acc / n; acc = 0; n = 0; }
+  if (st.walk) t += dt;
+  const d = (t * SPEED) % (2 * LEN), fwd = d < LEN, s = fwd ? d / LEN : 2 - d / LEN;
+  const x = Math.round(P0.x + (P1.x - P0.x) * s), y = Math.round(P0.y + (P1.y - P0.y) * s);
+  const fr = Math.floor(t * 10) % 8, sheet = fwd ? seT : nwT;
+  cx.drawImage(bg, 0, 0);
+  cx.fillStyle = 'rgba(20,14,6,0.35)'; cx.beginPath(); cx.ellipse(x + 10, y - 1, 20, 6, 0, 0, 7); cx.fill();
+  cx.drawImage(sheet, fr * 112, 0, 112, 112, x - 56, y - 108, 112, 112);
+  const r = filter.render(off);
+  if (st.hud) badge.textContent =
+`${fps.toFixed(0)} FPS · ${frameMs.toFixed(1)} ms
+intern ${NW}×${NH} · Faktor ×${r.k} · Ausgabe ${NW * r.k}×${NH * r.k}
+Filter σ ${st.sigma.toFixed(2)} nativ = ${r.sigmaAus.toFixed(2)} px, Radius ${r.radius}${stage.classList.contains('showref') ? '\nREFERENZBILD R1 eingeblendet' : ''}
+${renderer}
+Build ${BUILD}`;
+  requestAnimationFrame(frame);
+}
+setSigma(st.sigma); layout(); requestAnimationFrame(frame);
+window.__m0filter = { st, filter, setSigma, BUILD };
+</script>
+</body>
+</html>

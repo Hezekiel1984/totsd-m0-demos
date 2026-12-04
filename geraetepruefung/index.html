@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>TotSD M0 · Geräteprüfung</title>
+<style>body{margin:0;background:#121110;color:#e9e4dc;font:15px/1.5 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:32px 20px}h1{font-size:21px}
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #2e2a26;padding:7px 6px;vertical-align:top}td:first-child{color:#a59d92;width:42%}.ok{color:#8fd18f}.no{color:#ff8a7a}button{margin-top:18px;padding:7px 12px;background:#e0a050;border:0;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}</style></head>
+<body><main><h1>TotSD M0 · Geräteprüfung</h1><p>Bitte im Vollbild (F11) und mit Browser-Zoom 100 % öffnen. Die Werte gehören in den Messbogen (Gerät, Browser, Auflösung, Skalierungsfaktor).</p>
+<table id="t"></table><button id="b">Werte kopieren</button><p id="c" style="color:#a59d92"></p></main>
+<script>
+const rows=[]; const add=(k,v,ok)=>rows.push([k,v,ok]);
+const dpr=devicePixelRatio||1, pw=Math.round(screen.width*dpr), ph=Math.round(screen.height*dpr);
+add('Build','m0-s1-geraet-20261204-01');
+add('Browser (User-Agent)',navigator.userAgent);
+add('Bildschirm physisch',`${pw} × ${ph} (Gerätepixelverhältnis ${dpr})`);
+add('Fenster physisch',`${Math.round(innerWidth*dpr)} × ${Math.round(innerHeight*dpr)}`);
+const k=Math.max(1,Math.min(Math.floor(innerWidth*dpr/640),Math.floor(innerHeight*dpr/360)));
+add('Skalierungsfaktor für 640 × 360 im aktuellen Fenster',`×${k} (FHD ×3, WQHD ×4, 4K ×6)`, k>=3);
+let gl=null; try{gl=document.createElement('canvas').getContext('webgl2');}catch(e){}
+if(gl){const d=gl.getExtension('WEBGL_debug_renderer_info'); add('WebGL 2','verfügbar',true); add('Grafik (Renderer)',d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)); add('Max. Texturgröße',gl.getParameter(gl.MAX_TEXTURE_SIZE));}
+else add('WebGL 2','nicht verfügbar',false);
+add('WebGPU', navigator.gpu?'vorhanden (nur Zusatz)':'nicht vorhanden (nicht nötig)');
+let st=false; try{localStorage.setItem('m0_probe','1'); st=localStorage.getItem('m0_probe')==='1'; localStorage.removeItem('m0_probe');}catch(e){}
+add('Browser-Speicher (localStorage, nötig für F6 bis F9)', st?'verfügbar':'gesperrt', st);
+add('Arbeitsspeicher (Schätzung des Browsers)', navigator.deviceMemory? navigator.deviceMemory+' GB oder mehr':'nicht angegeben');
+add('Logische Prozessoren', navigator.hardwareConcurrency||'nicht angegeben');
+const t=document.getElementById('t');
+for(const [a,b,ok] of rows){const tr=document.createElement('tr'); tr.innerHTML=`<td>${a}</td><td class="${ok===true?'ok':ok===false?'no':''}">${b}</td>`; t.appendChild(tr);}
+document.getElementById('b').onclick=async()=>{const txt=rows.map(r=>r[0]+': '+r[1]).join('\n'); try{await navigator.clipboard.writeText(txt); document.getElementById('c').textContent='In die Zwischenablage kopiert.';}catch(e){document.getElementById('c').textContent=txt;}};
+</script></body></html>
