@@ -1,5 +1,5 @@
 // TotSD M0 – Lauf L5: Three.js-Hybrid (HD-2D: Pixel-Art-Sprites in 3D-Szene) = L4-Szene plus HD-2D-Nachbearbeitung
-// (Bloom, Tilt-Shift-Tiefenunschärfe, weiche Schatten, Farbabstufung). Schalter: ?post=0 aus, ?bloom=0, ?tilt=0, ?farbe=0.
+// (Bloom, weiche Schatten, Farbabstufung; keine Randunschärfe, Bildschärfe wie L2). Schalter: ?post=0 aus, ?bloom=0, ?farbe=0, ?weich=0.
 // Basis L4: 3D-Geometrie mit Pixel-Art-Look (640 × 360 nativ, ganzzahlig hochskaliert).
 // Boden, Quader und Bogen als 3D-Flächen, Figuren und Pflanzen als aufrechte Pixel-Art-Flächen (keine 3D-Modelle im Testmaterial).
 // Orthografische Kamera wie L2 → gleiche 2:1-Projektion; Schattenkarte, Punktlichter. Wegwerf-Testcode, keine Festlegung für T22.
@@ -9,11 +9,9 @@ import { RenderPass } from '../vendor/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from '../vendor/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from '../vendor/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from '../vendor/addons/postprocessing/OutputPass.js';
-import { HorizontalTiltShiftShader } from '../vendor/addons/shaders/HorizontalTiltShiftShader.js';
-import { VerticalTiltShiftShader } from '../vendor/addons/shaders/VerticalTiltShiftShader.js';
 import { ladeDaten, starte, NATIV, S, PS, VS, H, ZUR_KAMERA, VORZUG, welt3, versatz, plus, szenenListe, anker, BILDER, M0Spiel, browserSpeicher, tileToWorld, effektPunkte } from '../web/laufbasis.js';
 
-const BUILD = 'm0-L5-three-hd2d-20261211-01';
+const BUILD = 'm0-L5-three-hd2d-20261211-02';
 const Q = new URLSearchParams(location.search), AN = k => Q.get('post') !== '0' && Q.get(k) !== '0';
 const { szene, items } = await ladeDaten();
 const sp = new M0Spiel(szene, items, browserSpeicher());
@@ -135,8 +133,6 @@ let post = null;
 if (Q.get('post') !== '0') { post = new EffectComposer(R, new THREE.WebGLRenderTarget(NATIV.w, NATIV.h, { type: THREE.HalfFloatType }));
   post.setPixelRatio(1); post.setSize(NATIV.w, NATIV.h); post.addPass(new RenderPass(szn, kam));
   if (AN('bloom')) post.addPass(new UnrealBloomPass(new THREE.Vector2(NATIV.w, NATIV.h), 0.35, 0.25, 0.93));
-  if (AN('tilt')) { const th = new ShaderPass(HorizontalTiltShiftShader), tv = new ShaderPass(VerticalTiltShiftShader);
-    th.uniforms.h.value = 0.7 / NATIV.w; tv.uniforms.v.value = 0.7 / NATIV.h; th.uniforms.r.value = tv.uniforms.r.value = 0.5; post.addPass(th); post.addPass(tv); }
   post.addPass(new OutputPass());
   if (AN('farbe')) post.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: 1.15 }, kon: { value: 1.06 }, hell: { value: 1.1 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
