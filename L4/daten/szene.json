@@ -1,0 +1,790 @@
+{
+ "schema": "totsd.m0.szene/1",
+ "status": "Testmaterial M0 (T26-ENT-002 B1), abgeleitet aus Source/M0/musterszene/compose2.py; keine Festlegung für T18, T19, T23 oder T25",
+ "intern": [
+  640,
+  360
+ ],
+ "kachel": [
+  64,
+  32
+ ],
+ "stufenhoehe_px": 38,
+ "projektion": "x = 32*(u-v), y = 16*(u+v) - z*38 (Bildschirm relativ zum Kameraursprung); Tiefe = u+v, bei gleicher Tiefe z",
+ "raster": {
+  "u_min": -1,
+  "v_min": -1,
+  "breite": 16,
+  "hoehe": 16,
+  "rand": "Felder mit u oder v gleich -1 oder 14 sind Randvegetation und nicht begehbar"
+ },
+ "boden": {
+  "steinplatten_wenn": "max(|u-6.5|,|v-7|) <= 4.3",
+  "gras_sonst": true,
+  "kacheln": "A02 floor_stone_aged/cracked/stained, floor_grass_aged/clean, floor_earth_aged; Kontur zu 62 % aufgelöst"
+ },
+ "objekte": [
+  {
+   "id": "quader_1_2",
+   "art": "quaderstapel",
+   "feld": [
+    1,
+    2
+   ],
+   "hoehe": 3,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_1_3",
+   "art": "quaderstapel",
+   "feld": [
+    1,
+    3
+   ],
+   "hoehe": 3,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_1_4",
+   "art": "quaderstapel",
+   "feld": [
+    1,
+    4
+   ],
+   "hoehe": 3,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_1_5",
+   "art": "quaderstapel",
+   "feld": [
+    1,
+    5
+   ],
+   "hoehe": 2,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_1_6",
+   "art": "quaderstapel",
+   "feld": [
+    1,
+    6
+   ],
+   "hoehe": 2,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_1_8",
+   "art": "quaderstapel",
+   "feld": [
+    1,
+    8
+   ],
+   "hoehe": 1,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_1_9",
+   "art": "quaderstapel",
+   "feld": [
+    1,
+    9
+   ],
+   "hoehe": 2,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_2_2",
+   "art": "quaderstapel",
+   "feld": [
+    2,
+    2
+   ],
+   "hoehe": 4,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_2_11",
+   "art": "quaderstapel",
+   "feld": [
+    2,
+    11
+   ],
+   "hoehe": 1,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_3_2",
+   "art": "quaderstapel",
+   "feld": [
+    3,
+    2
+   ],
+   "hoehe": 4,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_3_11",
+   "art": "quaderstapel",
+   "feld": [
+    3,
+    11
+   ],
+   "hoehe": 2,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_4_2",
+   "art": "quaderstapel",
+   "feld": [
+    4,
+    2
+   ],
+   "hoehe": 3,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_4_9",
+   "art": "quaderstapel",
+   "feld": [
+    4,
+    9
+   ],
+   "hoehe": 1,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_9_2",
+   "art": "quaderstapel",
+   "feld": [
+    9,
+    2
+   ],
+   "hoehe": 3,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_9_4",
+   "art": "quaderstapel",
+   "feld": [
+    9,
+    4
+   ],
+   "hoehe": 1,
+   "begehbar": true,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)",
+   "rolle": "Erhöhung (Podest, begehbar auf Höhe 1)"
+  },
+  {
+   "id": "quader_9_5",
+   "art": "quaderstapel",
+   "feld": [
+    9,
+    5
+   ],
+   "hoehe": 1,
+   "begehbar": true,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)",
+   "rolle": "Erhöhung (Podest, begehbar auf Höhe 1)"
+  },
+  {
+   "id": "quader_10_2",
+   "art": "quaderstapel",
+   "feld": [
+    10,
+    2
+   ],
+   "hoehe": 2,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_10_4",
+   "art": "quaderstapel",
+   "feld": [
+    10,
+    4
+   ],
+   "hoehe": 1,
+   "begehbar": true,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)",
+   "rolle": "Erhöhung (Podest, begehbar auf Höhe 1)"
+  },
+  {
+   "id": "quader_10_5",
+   "art": "quaderstapel",
+   "feld": [
+    10,
+    5
+   ],
+   "hoehe": 1,
+   "begehbar": true,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)",
+   "rolle": "Erhöhung (Podest, begehbar auf Höhe 1)"
+  },
+  {
+   "id": "quader_10_12",
+   "art": "quaderstapel",
+   "feld": [
+    10,
+    12
+   ],
+   "hoehe": 1,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_11_2",
+   "art": "quaderstapel",
+   "feld": [
+    11,
+    2
+   ],
+   "hoehe": 1,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_11_4",
+   "art": "quaderstapel",
+   "feld": [
+    11,
+    4
+   ],
+   "hoehe": 1,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_11_9",
+   "art": "quaderstapel",
+   "feld": [
+    11,
+    9
+   ],
+   "hoehe": 2,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "quader_12_10",
+   "art": "quaderstapel",
+   "feld": [
+    12,
+    10
+   ],
+   "hoehe": 2,
+   "begehbar": false,
+   "sprite": "umgebung/quader_*.png (Variante je Stufe, Zufall Seed 11)"
+  },
+  {
+   "id": "bogen",
+   "art": "bogen",
+   "felder": [
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "blockiert": [
+    [
+     5,
+     2
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "durchgang": [
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "hoehe_px": 150,
+   "sprite": "umgebung/bogen_front_orthografisch.png (2:1-Scherung wie compose2.py)",
+   "rolle": "Verdeckung Bogen"
+  },
+  {
+   "id": "saeule_hoch",
+   "art": "rundbauteil",
+   "feld": [
+    2,
+    8
+   ],
+   "sprite": "umgebung/saeule_hoch.png",
+   "pos": [
+    2.2,
+    8.6
+   ],
+   "hoehe_px": 104
+  },
+  {
+   "id": "saeule_stumpf",
+   "art": "rundbauteil",
+   "feld": [
+    5,
+    12
+   ],
+   "sprite": "umgebung/saeule_stumpf.png",
+   "pos": [
+    5.2,
+    12.0
+   ],
+   "hoehe_px": 52
+  },
+  {
+   "id": "saeulentrommel",
+   "art": "rundbauteil",
+   "feld": [
+    9,
+    10
+   ],
+   "sprite": "umgebung/saeulentrommel_liegend.png",
+   "pos": [
+    9.2,
+    10.4
+   ],
+   "breite_px": 54
+  },
+  {
+   "id": "brunnen",
+   "art": "rundbauteil",
+   "feld": [
+    11,
+    7
+   ],
+   "sprite": "umgebung/brunnen_rund.png",
+   "pos": [
+    11.4,
+    7.6
+   ],
+   "breite_px": 62
+  },
+  {
+   "id": "baum_1",
+   "art": "baum",
+   "feld": [
+    0,
+    1
+   ],
+   "pos": [
+    0.2,
+    1.2
+   ],
+   "hoehe_px": 190,
+   "sprite": "A02 01_full_green_oak_tree.png",
+   "rolle": "Verdeckung Vegetation"
+  },
+  {
+   "id": "baum_2",
+   "art": "baum",
+   "feld": [
+    12,
+    2
+   ],
+   "pos": [
+    12.6,
+    2.6
+   ],
+   "hoehe_px": 170,
+   "sprite": "A02 01_full_green_oak_tree.png",
+   "rolle": "Verdeckung Vegetation"
+  },
+  {
+   "id": "fels",
+   "art": "fels",
+   "feld": [
+    13,
+    5
+   ],
+   "sprite": "A02 09_sunlit_mossy_rock.png",
+   "hoehe_px": 34
+  },
+  {
+   "id": "roboter",
+   "art": "figur",
+   "feld": [
+    4,
+    6
+   ],
+   "pos": [
+    4.0,
+    6.4
+   ],
+   "blick": "SO",
+   "sprite": "figuren/roboter/idle_SE_SW.png",
+   "anker": [
+    56,
+    108
+   ]
+  }
+ ],
+ "deko": [
+  {
+   "sprite": "farn/busch (nicht blockierend)",
+   "positionen": [
+    [
+     2.6,
+     3.2
+    ],
+    [
+     4.0,
+     3.0
+    ],
+    [
+     9.6,
+     3.2
+    ],
+    [
+     1.9,
+     7.2
+    ],
+    [
+     2,
+     10.5
+    ],
+    [
+     12.2,
+     8.4
+    ],
+    [
+     9.6,
+     12.2
+    ],
+    [
+     6.2,
+     12.8
+    ],
+    [
+     12.6,
+     11.5
+    ],
+    [
+     3.3,
+     4.4
+    ],
+    [
+     10.3,
+     6.2
+    ],
+    [
+     2.4,
+     6.0
+    ],
+    [
+     7.8,
+     10.9
+    ],
+    [
+     12.8,
+     6.6
+    ]
+   ]
+  },
+  {
+   "sprite": "wurzeln_0/1, moos_boden (flach, Boden)",
+   "positionen": [
+    [
+     6.2,
+     9.5
+    ],
+    [
+     9.5,
+     7.5
+    ],
+    [
+     3.8,
+     7.6
+    ],
+    [
+     5.0,
+     6.0
+    ],
+    [
+     8.2,
+     8.8
+    ],
+    [
+     4.0,
+     10.2
+    ],
+    [
+     10.8,
+     8.0
+    ],
+    [
+     7.0,
+     5.4
+    ]
+   ]
+  },
+  {
+   "sprite": "efeu_vorhang",
+   "positionen": [
+    [
+     4,
+     2
+    ]
+   ],
+   "anmerkung": "an Pfeiler links vom Bogen"
+  }
+ ],
+ "spieler": {
+  "start": [
+   7,
+   8
+  ],
+  "blick": "NW",
+  "geschwindigkeit_felder_pro_s": 3.0,
+  "sprites": "figuren/spielfigur (Idle 4, Gehen 4 x 8 Bilder, 10 fps)",
+  "anker": [
+   56,
+   108
+  ],
+  "hoehe_px": 96
+ },
+ "gegenstaende_platz": {
+  "A": [
+   6,
+   10
+  ],
+  "B": [
+   8,
+   11
+  ]
+ },
+ "lichtquellen": [
+  {
+   "id": "roboterauge",
+   "an": "roboter",
+   "farbe": [
+    0.5,
+    0.85,
+    1.0
+   ],
+   "radius_px": 26,
+   "staerke_A": 0.25,
+   "staerke_B": 0.8
+  }
+ ],
+ "lichtstimmungen": {
+  "A": {
+   "name": "Warmes Abendlicht",
+   "sonne_von": "links oben",
+   "schatten_vektor": [
+    1.05,
+    0.3
+   ],
+   "schatten_staerke": [
+    0.66,
+    0.68,
+    0.58
+   ],
+   "toenung": [
+    1.1,
+    0.98,
+    0.8
+   ],
+   "aufhellung": [
+    0.025,
+    0.012,
+    0.0
+   ],
+   "verlauf": "1.18-0.55*(x/W*0.55+y/H*0.45)",
+   "vignette": 0.35,
+   "standard": true
+  },
+  "B": {
+   "name": "Gedämpfte Dämmerung",
+   "toenung": [
+    0.55,
+    0.6,
+    0.82
+   ],
+   "aufhellung": [
+    0.0,
+    0.004,
+    0.015
+   ],
+   "schatten_staerke": [
+    0.35,
+    0.35,
+    0.3
+   ],
+   "vignette": 0.45,
+   "effektlicht_faktor": 1.8,
+   "anmerkung": "Näherung der Assistenz, Maßstab Referenzbild; Feinwerte je Lauf, aber für alle Läufe gleich"
+  }
+ },
+ "effekte": {
+  "feuer": {
+   "taste": "1",
+   "farbe": [
+    1.0,
+    0.55,
+    0.18
+   ],
+   "radius_px": 48,
+   "kern_px": 14,
+   "partikel": "Funken, 6-10 je Sekunde, aufsteigend",
+   "ort": "Schwertklinge der Spielfigur (Versatz je Blickrichtung im Lauf bestimmen)",
+   "dauer": "bis erneutes Drücken"
+  },
+  "blitz": {
+   "taste": "2",
+   "farbe": [
+    0.45,
+    0.65,
+    1.0
+   ],
+   "kernfarbe": [
+    0.92,
+    0.96,
+    1.0
+   ],
+   "von": "offene Hand der Spielfigur",
+   "nach": "Brust des Roboters (60 % Breite, 36 % Höhe des Sprites)",
+   "dauer_s": 0.6,
+   "radius_px": 30,
+   "verzweigungen": 2
+  }
+ },
+ "standbilder": {
+  "S1": {
+   "feld": [
+    7,
+    8
+   ],
+   "blick": "NW",
+   "zweck": "Start, Überblick mit Roboter"
+  },
+  "S2": {
+   "feld": [
+    6,
+    10
+   ],
+   "blick": "SE",
+   "zweck": "Gegenstand A"
+  },
+  "S3": {
+   "feld": [
+    3,
+    1
+   ],
+   "blick": "NW",
+   "zweck": "Verdeckung hinter Mauer"
+  },
+  "S4": {
+   "feld": [
+    12,
+    1
+   ],
+   "blick": "NE",
+   "zweck": "Verdeckung hinter Baum"
+  },
+  "S5": {
+   "feld": [
+    9,
+    5
+   ],
+   "blick": "SW",
+   "zweck": "Erhöhung (Podest)"
+  },
+  "SE": {
+   "feld": [
+    7,
+    8
+   ],
+   "blick": "NW",
+   "zweck": "Effekte 1 und 2 aktiv"
+  },
+  "ohne_filter": "S1 mit F4 aus"
+ },
+ "verdeckungsfaelle": [
+  {
+   "id": "V1",
+   "feld": [
+    3,
+    1
+   ],
+   "hinter": "Mauer v=2"
+  },
+  {
+   "id": "V2",
+   "feld": [
+    6,
+    1
+   ],
+   "hinter": "Bogen"
+  },
+  {
+   "id": "V3",
+   "feld": [
+    12,
+    1
+   ],
+   "hinter": "baum_2"
+  },
+  {
+   "id": "V0",
+   "feld": [
+    7,
+    8
+   ],
+   "hinter": null,
+   "anmerkung": "Vergleich frei sichtbar"
+  }
+ ],
+ "standardroute": [
+  "Start (7,8)",
+  "zu A (6,10), E",
+  "hinter Mauer (3,1) über Durchgang (6,2)",
+  "hinter Baum (12,1)",
+  "L zweimal",
+  "zurück zu (7,8)"
+ ],
+ "kontaktschatten": {
+  "figuren": [
+   "spieler",
+   "roboter"
+  ],
+  "breite_px": 46,
+  "hoehe_px": 16,
+  "versatz_y_px": -1,
+  "deckung": 0.7,
+  "anmerkung": "Ergänzung 7.12.2026 (Sitzung 3) nach Feedback des Projektverantwortlichen: Figuren wirkten in L1 und L2 schwebend, weil der Schlagschatten seitlich wegfällt. Weiche Ellipse am Fußpunkt, für alle Läufe gleich; Vorschlag der Assistenz, keine T19-Regel."
+ }
+}

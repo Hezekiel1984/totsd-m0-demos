@@ -1,0 +1,16 @@
+{
+ "schema": "totsd.m0.items/1",
+ "status": "Testparameter TP-10, keine Festlegung für T25",
+ "items": [
+  {
+   "id": "m0_item_a",
+   "name": "Rostige Energiezelle",
+   "platz": [
+    6,
+    10
+   ],
+   "sprite": "gegenstand_a",
+   "stapelbar": false
+  }
+ ]
+}

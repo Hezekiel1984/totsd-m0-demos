@@ -1,0 +1,17 @@
+{
+ "boden_welt": {
+  "px_je_feld": 64,
+  "u_min": -6,
+  "v_min": -6,
+  "felder": 27
+ },
+ "quader_seite_px": [
+  32,
+  38
+ ],
+ "quader_oben_px": [
+  64,
+  64
+ ],
+ "hinweis": "Testmaterial M0; Ableitung aus Asset-Set v0.1 und A02 (CC0)"
+}
