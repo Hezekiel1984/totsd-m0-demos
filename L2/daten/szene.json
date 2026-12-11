@@ -775,5 +775,16 @@
   "hinter Baum (12,1)",
   "L zweimal",
   "zurück zu (7,8)"
- ]
+ ],
+ "kontaktschatten": {
+  "figuren": [
+   "spieler",
+   "roboter"
+  ],
+  "breite_px": 46,
+  "hoehe_px": 16,
+  "versatz_y_px": -1,
+  "deckung": 0.7,
+  "anmerkung": "Ergänzung 7.12.2026 (Sitzung 3) nach Feedback des Projektverantwortlichen: Figuren wirkten in L1 und L2 schwebend, weil der Schlagschatten seitlich wegfällt. Weiche Ellipse am Fußpunkt, für alle Läufe gleich; Vorschlag der Assistenz, keine T19-Regel."
+ }
 }
